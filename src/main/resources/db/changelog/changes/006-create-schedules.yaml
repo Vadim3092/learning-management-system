@@ -1,0 +1,58 @@
+databaseChangeLog:
+  - changeSet:
+      id: 6-create-schedules
+      author: Vadim Grishin
+      changes:
+        - createTable:
+            tableName: schedules
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: group_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: teacher_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: course_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: schedules
+            baseColumnNames: group_id
+            constraintName: fk_schedules_groups
+            referencedTableName: groups
+            referencedColumnNames: id
+        - addForeignKeyConstraint:
+            baseTableName: schedules
+            baseColumnNames: teacher_id
+            constraintName: fk_schedules_teachers
+            referencedTableName: teachers
+            referencedColumnNames: id
+        - addForeignKeyConstraint:
+            baseTableName: schedules
+            baseColumnNames: course_id
+            constraintName: fk_schedules_courses
+            referencedTableName: courses
+            referencedColumnNames: id
